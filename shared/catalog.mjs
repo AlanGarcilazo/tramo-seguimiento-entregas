@@ -11,8 +11,11 @@ export const zones = [
   { id: 'san-telmo', name: 'San Telmo', x: 657, y: 321 },
 ];
 export const states = {
-  ready: 'Preparado', assigned: 'Asignado', transit: 'En camino',
-  delivered: 'Entregado', incident: 'Con incidencia',
+  ready: 'Preparado',
+  assigned: 'Asignado',
+  transit: 'En camino',
+  delivered: 'Entregado',
+  incident: 'Con incidencia',
 };
 export const slots = { morning: '09 a 13 h', afternoon: '13 a 18 h', full: '09 a 18 h' };
 export const vehicles = { bike: 'Bicicleta', moto: 'Moto', van: 'Utilitario' };

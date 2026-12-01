@@ -4,4 +4,6 @@ export class ApiError extends Error {
     this.status = status;
   }
 }
-export function fail(status, message) { throw new ApiError(status, message); }
+export function fail(status, message) {
+  throw new ApiError(status, message);
+}

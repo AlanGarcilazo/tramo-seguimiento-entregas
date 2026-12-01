@@ -2,7 +2,10 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { businessDate } from '../shared/catalog.mjs';
 
 const team = [
-  ['Lucía Méndez', 'bike'], ['Mateo Gil', 'moto'], ['Nora Paz', 'van'], ['Tomás Vidal', 'bike'],
+  ['Lucía Méndez', 'bike'],
+  ['Mateo Gil', 'moto'],
+  ['Nora Paz', 'van'],
+  ['Tomás Vidal', 'bike'],
 ];
 const deliveries = [
   ['Casa Lino', 'Vera 482', 'villa-crespo', 'transit', 0, 'VL-572'],
@@ -29,27 +32,56 @@ export async function seedWorkspace(tx, workspace, now = new Date()) {
     const end = now.getTime() - (4 + index * 7) * 60000;
     const steps = [['prepare', 'ready', '']];
     if (driver !== null) steps.push(['assign', 'assigned', couriers[driver].name]);
-    if (['transit','delivered','incident'].includes(status)) steps.push(['dispatch', 'transit', '']);
+    if (['transit', 'delivered', 'incident'].includes(status)) steps.push(['dispatch', 'transit', '']);
     if (status === 'delivered') steps.push(['deliver', 'delivered', '']);
     if (status === 'incident') steps.push(['incident', 'incident', 'Destinatario ausente']);
     const at = (i) => new Date(end - (steps.length - 1 - i) * 18 * 60000).toISOString();
-    shipments.push({ id, number: 1049 - index, command_id: randomUUID(), public_token: publicToken(), reference,
-      recipient, address, zone, parcels: index % 4 === 0 ? 2 : 1,
-      due_date: businessDate(now), slot: index % 2 ? 'afternoon' : 'morning', status,
-      courier_id: driver === null ? null : couriers[driver].id, version: steps.length, created_at: at(0), updated_at: at(steps.length-1) });
-    steps.forEach(([action, state, detail], i) => events.push({
-      shipment_id: id, command_id: randomUUID(), action, status: state, detail, recorded_at: at(i),
-    }));
+    shipments.push({
+      id,
+      number: 1049 - index,
+      command_id: randomUUID(),
+      public_token: publicToken(),
+      reference,
+      recipient,
+      address,
+      zone,
+      parcels: index % 4 === 0 ? 2 : 1,
+      due_date: businessDate(now),
+      slot: index % 2 ? 'afternoon' : 'morning',
+      status,
+      courier_id: driver === null ? null : couriers[driver].id,
+      version: steps.length,
+      created_at: at(0),
+      updated_at: at(steps.length - 1),
+    });
+    steps.forEach(([action, state, detail], i) =>
+      events.push({
+        shipment_id: id,
+        command_id: randomUUID(),
+        action,
+        status: state,
+        detail,
+        recorded_at: at(i),
+      }),
+    );
   }
-  await tx.query(`INSERT INTO couriers(workspace_id,id,name,vehicle)
+  await tx.query(
+    `INSERT INTO couriers(workspace_id,id,name,vehicle)
     SELECT $1,r.* FROM jsonb_to_recordset($2::jsonb) AS r(id uuid,name text,vehicle text)`,
-    [workspace, JSON.stringify(couriers)]);
-  await tx.query(`INSERT INTO shipments(workspace_id,id,number,command_id,public_token,reference,recipient,address,zone,
+    [workspace, JSON.stringify(couriers)],
+  );
+  await tx.query(
+    `INSERT INTO shipments(workspace_id,id,number,command_id,public_token,reference,recipient,address,zone,
       parcels,due_date,slot,status,courier_id,version,created_at,updated_at)
     SELECT $1,r.* FROM jsonb_to_recordset($2::jsonb) AS r(id uuid,number int,command_id uuid,public_token text,
       reference text,recipient text,address text,zone text,parcels int,due_date date,slot text,status text,
-      courier_id uuid,version int,created_at timestamptz,updated_at timestamptz)`, [workspace, JSON.stringify(shipments)]);
-  await tx.query(`INSERT INTO shipment_events(workspace_id,shipment_id,command_id,action,status,detail,recorded_at)
+      courier_id uuid,version int,created_at timestamptz,updated_at timestamptz)`,
+    [workspace, JSON.stringify(shipments)],
+  );
+  await tx.query(
+    `INSERT INTO shipment_events(workspace_id,shipment_id,command_id,action,status,detail,recorded_at)
     SELECT $1,r.* FROM jsonb_to_recordset($2::jsonb) AS r(shipment_id uuid,command_id uuid,action text,
-      status text,detail text,recorded_at timestamptz)`, [workspace, JSON.stringify(events)]);
+      status text,detail text,recorded_at timestamptz)`,
+    [workspace, JSON.stringify(events)],
+  );
 }

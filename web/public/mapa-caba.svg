@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="none" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Plano esquemático de los barrios de Buenos Aires</title>
+  <desc id="descripcion">La costa del Río de la Plata recorre el noreste. Chacarita, Palermo, Caballito y los barrios del centro sirven de referencia para las entregas.</desc>
+  <defs>
+    <linearGradient id="tierra" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#162f39"/>
+      <stop offset=".55" stop-color="#17343d"/>
+      <stop offset="1" stop-color="#142d37"/>
+    </linearGradient>
+    <linearGradient id="agua" x2=".8" y2="1">
+      <stop stop-color="#103343"/>
+      <stop offset="1" stop-color="#194453"/>
+    </linearGradient>
+    <pattern id="manzanas-oeste" width="106" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-19) skewX(4)">
+      <path fill="#1b353d" d="M2 2h23v13H2zM49 2h17v14H49zM26 34h20v19H26zM69 18h18v17H69zM3 54h20v15H3zM90 37h14v14H90z"/>
+      <path fill="none" stroke="#33505a" stroke-width=".85" d="M0 0h106M0 17l27-1 41 1 38-1M0 35h50l36 1 20-1M0 53l25 1 43-2 38 1M0 71h106M1 0v72M25 0l1 17-1 37 1 18M48 0v36l-1 17 1 19M68 0v35l1 17v20M88 0l-1 17 2 19-1 36M105 0v72"/>
+      <path stroke="#45616a" stroke-width="1" opacity=".62" d="M0 35h50l36 1 20-1" fill="none"/>
+    </pattern>
+    <pattern id="manzanas-norte" width="137" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(29) skewX(-3)">
+      <path fill="#203a40" d="M3 2h21v15H3zM51 19h24v17H51zM80 40h23v15H80zM26 59h22v14H26zM110 21h24v15h-24z"/>
+      <path fill="none" stroke="#38555d" stroke-width=".9" d="M0 1h137M0 18l50-1 30 2 57-1M0 38h76l61 1M0 57l50 1 26-2 61 1M0 75h137M1 0v76M25 0v37l-1 20v19M50 0l-1 18 2 20-1 38M77 0v18l1 21-1 37M106 0l-1 37 2 20v19M136 0v76"/>
+      <path stroke="#48656d" stroke-width="1.15" opacity=".55" d="M0 1h137M77 0v18l1 21-1 37" fill="none"/>
+    </pattern>
+    <pattern id="manzanas-centro" width="102" height="77" patternUnits="userSpaceOnUse" patternTransform="rotate(13) skewX(-9)">
+      <path fill="#203940" d="M3 3h20v16H3zM28 21h20v16H28zM53 42h22v15H53zM79 60h20v14H79zM4 60h18v14H4z"/>
+      <path fill="none" stroke="#39555e" stroke-width=".85" d="M0 1h102M0 19h25l26 1 51-1M0 39l25 1 52-1h25M0 58h50l27 1 25-1M0 76h102M1 0v77M25 0v40l-1 37M50 0l1 39-1 38M77 0v77M101 0v77"/>
+    </pattern>
+    <pattern id="manzanas-sur" width="124" height="81" patternUnits="userSpaceOnUse" patternTransform="rotate(-5) skewX(-15)">
+      <path fill="#1c373f" d="M3 3h23v15H3zM31 21h19v17H31zM56 42h22v17H56zM86 20h34v18H86z"/>
+      <path fill="none" stroke="#344f58" stroke-width=".85" d="M0 1h124M0 19l28 1 25-1h71M0 40h53l29-1 42 1M0 61l29-1 53 1 42-1M0 80h124M1 0v81M28 0l1 40-1 41M53 0v81M82 0v40l1 20v21M106 0v19m-1 21v40M123 0v81"/>
+    </pattern>
+    <pattern id="arbolado" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+      <circle cx="3" cy="2" r=".85" fill="#568078" opacity=".56"/>
+      <circle cx="10" cy="7" r=".7" fill="#568078" opacity=".4"/>
+    </pattern>
+    <path id="costa" d="M428-10c18 13 28 20 43 25 15 4 26 17 40 23l36 14 21 14 31 10 17 15 20 9 17 14 9 1 5-5 3 2-4 7 7 5 11-8 3 3-10 8 7 7 14-9 3 3-12 9 9 9 13-6 3 4-12 6 14 13 4-3 6 5-4 5 10 12 6-4 4 4-6 6 9 12 7-4 4 5-7 5 7 12 8-3 3 5-6 3 5 17 7 8-2 10 14 21 11 16 13 17 12 39"/>
+    <clipPath id="continente">
+      <path d="M-20-10H428c18 13 28 20 43 25 15 4 26 17 40 23l36 14 21 14 31 10 17 15 20 9 17 14 9 1 5-5 3 2-4 7 7 5 11-8 3 3-10 8 7 7 14-9 3 3-12 9 9 9 13-6 3 4-12 6 14 13 4-3 6 5-4 5 10 12 6-4 4 4-6 6 9 12 7-4 4 5-7 5 7 12 8-3 3 5-6 3 5 17 7 8-2 10 14 21 11 16 13 17 12 39v90H-20Z"/>
+    </clipPath>
+    <g id="parques">
+      <path d="m422 1 22 2 25 14 19 19-7 9-27-12-22-17z"/>
+      <path d="m473 30 15 9 11 4 8 9-7 8-25-14-9-8z"/>
+      <path d="m511 50 19 9 15 5 24 14 12 11-10 8-17-12-12-3-15-14-24-9z"/>
+      <path d="m510 74 20 8 14 12 15 7-11 12-20-9-16-16-9-5z"/>
+      <path d="m560 104 13-9 11 8 15 6 18 16-7 11-12-6-15-14z"/>
+      <path d="m232 121 21-19 43 16 13 18-23 22-37-14z"/>
+      <path d="m94 234 22-9 10 6 7 19-5 9-27 4-9-17z"/>
+      <path d="m203 320 18-12 37 11-8 21-33 6-17-14z"/>
+      <path d="m443 163 7-10 13 5-4 10-13 4z"/>
+      <path d="m569 164 11-8 11 8-4 12-13-3z"/>
+      <path d="M409 218c11 0 21 6 19 13-2 9-13 16-25 13-8-2-15-8-13-14 3-7 11-11 19-12z"/>
+      <path d="m677 276 11-1 3 6-2 7-14-2z"/>
+    </g>
+    <g id="avenidas" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-24 19 93 42l83 26 94 28 77 27 78 34 69 36 81 42 75 31 55 24 81 28"/>
+      <path d="M30-28 117 7l95 32 81 36 75 30 79 31 84 35 98 30 88 38 70 29"/>
+      <path d="M216-18 277 14l59 27 63 27 64 31 72 32 42 20 65 28 63 30 71 41"/>
+      <path d="m427-11-27 38-28 22-27 35-27 37-31 40-28 31-43 38-49 37-53 46-58 47"/>
+      <path d="m554-29-33 39-41 42-38 44-28 32-33 39-37 38-25 29-27 37-44 49-37 55"/>
+      <path d="M640 82c-22 18-44 40-65 61l-49 45-44 43-43 40-49 45-54 61"/>
+      <path d="M690 149c-21 25-46 51-66 77l-29 40-29 39-28 42-8 26"/>
+      <path d="M-22 237 51 213l71-17 78-27 48-8 41 4 72 17 56 16 78 16 64 17 61 15 67 19 78 22"/>
+      <path d="M-23 302 87 282l79-10 87-15 65-9 53-8 61-6 49-4 80 9 74 12 64 13 47 9"/>
+      <path d="m2 358 85-36 76-35 75-32 52-30 47-27 49-26 44-24 44-26"/>
+      <path d="m675 178-9 34-8 44-7 44-9 59"/>
+      <path d="M-18 91 56 98l48 11 74 21 71 20 52 12 64 12"/>
+    </g>
+    <g id="secundarias" fill="none" stroke-linejoin="round">
+      <path d="m63-15 20 51 25 52 29 56 21 41 17 34 30 55 24 45 17 53M324-24l-24 33-28 47-33 37-36 37-33 39-43 50-47 56-45 51"/>
+      <path d="m-18 145 70 15 77 21 61 18 57 15 61 14 71 22 61 20 91 30 61 19 83 27M127-11l52 24 84 24 83 32 68 28 70 34 69 25 47 24"/>
+      <path d="m396-17-43 48-37 42-35 46-36 43-23 38-30 43-29 44-32 51-15 36M488-24l-22 43-38 44-24 33-40 52-25 36-39 45-41 50-38 42"/>
+      <path d="m636 66-50 28-46 30-51 37-61 41-52 37-49 35-55 40-60 42M688 131l-32 45-20 31-25 33-31 37-32 45-32 43"/>
+      <path d="M-12 326 90 316l104-9 72-15 72-9 75-8 92 3 75 10 101 20 87 22M305 363l94-43 77-34 68-32 60-27 60-30"/>
+    </g>
+    <path id="ferrocarril" d="M262-18c34 23 80 32 93 53 8 13 5 27 27 43 21 15 44 15 66 33 15 13 26 29 45 36 30 12 59 14 79 25l62 30 30 8"/>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#agua)"/>
+  <g fill="none" stroke="#4c7785" stroke-width=".75" opacity=".35">
+    <path d="M444-12c44 35 76 37 118 63 42 27 81 36 110 64s53 52 81 80c32 34 32 67 66 97"/>
+    <path d="M470-15c34 27 72 32 115 58 44 28 76 34 111 66s58 49 82 79c19 24 20 38 38 63"/>
+    <path d="M501-16c30 21 70 29 110 54s55 27 91 57c32 28 61 49 87 81l28 34"/>
+    <path d="M557-17c42 28 88 37 123 61 62 40 91 74 130 108"/>
+  </g>
+  <g clip-path="url(#continente)">
+    <rect width="820" height="380" x="-10" y="-10" fill="url(#tierra)"/>
+    <rect width="820" height="380" x="-10" y="-10" fill="url(#manzanas-oeste)"/>
+    <path fill="url(#tierra)" d="M214-18h452l18 184-29 32-80-39-75-29-80-36-81-31-65-31z"/>
+    <path fill="url(#manzanas-norte)" d="M214-18h452l18 184-29 32-80-39-75-29-80-36-81-31-65-31z"/>
+    <path fill="#18313a" d="m293 76 78 29 74 31 85 36 72 26 66 24 63 29 72 37v86H547l-44-39-69-34-64-34-67-37-52-27 35-42 32-40z"/>
+    <path fill="url(#manzanas-centro)" d="m293 76 78 29 74 31 85 36 72 26 66 24 63 29 72 37v86H547l-44-39-69-34-64-34-67-37-52-27 35-42 32-40z"/>
+    <path fill="#19333b" d="M-10 306 86 282l80-10 85-15 68-10 60-8 65-7 62 5 75 9 59 12 73 18 96 27v75H-10z"/>
+    <path fill="url(#manzanas-sur)" d="M-10 306 86 282l80-10 85-15 68-10 60-8 65-7 62 5 75 9 59 12 73 18 96 27v75H-10z"/>
+    <path fill="#1a343d" d="m651 215 36-43 44-10 62 81 29 104-60 10-34-39-44-43-40-10z"/>
+    <path fill="url(#manzanas-centro)" d="m651 215 36-43 44-10 62 81 29 104-60 10-34-39-44-43-40-10z"/>
+
+    <use href="#secundarias" stroke="#223c46" stroke-width="3.2"/>
+    <use href="#secundarias" stroke="#49636b" stroke-width="1.05"/>
+    <use href="#parques" fill="#28514e" stroke="#436861" stroke-width=".9"/>
+    <use href="#parques" fill="url(#arbolado)"/>
+    <g stroke="#59837a" fill="none" stroke-width=".8" opacity=".75">
+      <path d="m241 122 44 28m-33-42 43 28m-43 3 27-29m-14 36 24-27m-87 204 47 12m-35-22 26 22m-29 4 25-22"/>
+      <path d="M394 232c5-11 15-14 25-10 11 6-1 18-11 18-9-1-12-4-14-8zM513 81l20 15 15 6M514 56l24 12 18 13 17 9"/>
+    </g>
+    <g fill="#1b414b" stroke="#467372" stroke-width=".85">
+      <path d="M535 71q7 1 11 6t12 6q6 6 0 7-7-1-13-5l-13-10q-1-4 3-4zM532 95q8 0 11 7-4 4-11-2-5-4 0-5z"/>
+      <path d="M407 226q8-3 12 3-1 6-9 6-5 0-6-3t3-6z"/>
+    </g>
+    <use href="#avenidas" stroke="#112c36" stroke-width="4.4"/>
+    <use href="#avenidas" stroke="#637478" stroke-width="2.35"/>
+    <use href="#avenidas" stroke="#526970" stroke-width=".7"/>
+    <path d="M417-10c19 17 32 22 51 30l38 26 36 15 25 15 32 12 24 20 23 13 22 19 26 26 28 26 19 24 19 28 9 25 9 18 11 15 20 25" fill="none" stroke="#638489" stroke-width="1.6"/>
+    <use href="#ferrocarril" fill="none" stroke="#112c35" stroke-width="3.4"/>
+    <use href="#ferrocarril" fill="none" stroke="#748084" stroke-width="1.25" stroke-dasharray="3.5 3.5"/>
+  </g>
+  <use href="#costa" fill="none" stroke="#6a959c" stroke-width="1.2" opacity=".76"/>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" text-anchor="middle" fill="#82a19f" font-size="9.8" letter-spacing="1.1" font-weight="500" stroke="#17313b" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">
+    <text x="160" y="44">VILLA URQUIZA</text>
+    <text x="115" y="150">VILLA DEL PARQUE</text>
+    <text x="105" y="254">FLORESTA</text>
+    <text x="179" y="296">FLORES</text>
+    <text x="458" y="333">BOEDO</text>
+  </g>
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="11.6" letter-spacing=".92" font-weight="600" fill="#bdd0c9" stroke="#15313a" stroke-width="2.9" stroke-linejoin="round" paint-order="stroke">
+    <text x="374" y="65" text-anchor="end">BELGRANO</text>
+    <text x="504" y="136">PALERMO</text>
+    <text x="366" y="195" text-anchor="end">VILLA CRESPO</text>
+    <text x="298" y="139" text-anchor="end">CHACARITA</text>
+    <text x="312" y="281" text-anchor="end">CABALLITO</text>
+    <text x="445" y="242" text-anchor="end">ALMAGRO</text>
+    <text x="599" y="180">RECOLETA</text>
+    <text x="558" y="296" text-anchor="middle">BALVANERA</text>
+    <text x="675" y="252">SAN NICOLÁS</text>
+    <text x="636" y="326" text-anchor="end">SAN TELMO</text>
+  </g>
+  <text x="683" y="58" font-family="'Segoe UI', Arial, sans-serif" text-anchor="middle" font-size="13" letter-spacing="1.5" font-style="italic" fill="#79a2ae" transform="rotate(18 683 58)">Río de la Plata</text>
+</svg>

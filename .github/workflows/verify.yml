@@ -29,3 +29,11 @@ jobs:
         run: npm test
         env:
           TEST_DATABASE_URL: postgresql://tramo:local_ci@127.0.0.1:5432/tramo
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: npx playwright install --with-deps chromium
+      - name: Probar panel, vista móvil y seguimiento desde otro navegador
+        run: npm run test:browser
+        env:
+          DATABASE_URL: postgresql://tramo:local_ci@127.0.0.1:5432/tramo
