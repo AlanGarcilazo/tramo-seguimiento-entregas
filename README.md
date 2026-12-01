@@ -15,7 +15,7 @@ Cada navegador recibe un despacho propio durante siete días, con doce pedidos y
 
 ## Ejecutarlo en tu computadora
 
-Se necesita Node.js 24 o superior. En Windows, descargá el [paquete compilado de la versión 1.0](https://github.com/AlanGarcilazo/tramo-seguimiento-entregas/releases/tag/v1.0.0), descomprimilo y abrí **Iniciar-Tramo.cmd**. El paquete incluye el frontend y la base embebida y puede ejecutarse sin conexión. Si abrís el mismo lanzador desde el código fuente, la primera vez instala las dependencias y compila el frontend.
+Se necesita Node.js 24 o superior. En Windows, descargá el [último paquete compilado para Windows](https://github.com/AlanGarcilazo/tramo-seguimiento-entregas/releases/latest), descomprimilo y abrí **Iniciar-Tramo.cmd**. El paquete incluye el frontend y la base embebida y puede ejecutarse sin conexión. Si abrís el mismo lanzador desde el código fuente, la primera vez instala las dependencias y compila el frontend.
 
 Para trabajar sobre el código en cualquier sistema:
 
