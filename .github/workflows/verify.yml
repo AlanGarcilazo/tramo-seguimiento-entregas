@@ -63,16 +63,7 @@ jobs:
           path: ${{ runner.temp }}
       - name: Abrir el ZIP con el lanzador de Windows y recorrer el despacho
         shell: pwsh
-        run: |
-          $bundle = Join-Path $env:RUNNER_TEMP 'Tramo descomprimido'
-          Expand-Archive -LiteralPath (Join-Path $env:RUNNER_TEMP 'Tramo-Windows.zip') -DestinationPath $bundle
-          $env:TRAMO_WINDOWS_PACKAGE = Join-Path $bundle 'Tramo'
-          $nodeExe = (Get-Command node.exe).Source
-          # Emula una instalación estándar cuando cmd.exe descarta un PATH demasiado largo.
-          $env:TRAMO_WINDOWS_PROGRAM_FILES = Join-Path $env:RUNNER_TEMP 'Program Files de prueba'
-          $nodeDir = New-Item -ItemType Directory -Path (Join-Path $env:TRAMO_WINDOWS_PROGRAM_FILES 'nodejs')
-          Copy-Item -LiteralPath $nodeExe -Destination $nodeDir.FullName
-          & $nodeExe node_modules/@playwright/test/cli.js test --reporter=line --global-timeout=180000
+        run: ./tests/windows-package.ps1 -Archive (Join-Path $env:RUNNER_TEMP 'Tramo-Windows.zip')
   publish:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: windows
