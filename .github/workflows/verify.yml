@@ -1,5 +1,5 @@
 name: Verificar Tramo
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -37,3 +37,28 @@ jobs:
         run: npm run test:browser
         env:
           DATABASE_URL: postgresql://tramo:local_ci@127.0.0.1:5432/tramo
+      - name: Preparar la distribución y abrirla con una base vacía
+        run: node scripts/package-local.mjs "$RUNNER_TEMP/Tramo-Windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tramo-Windows
+          path: ${{ runner.temp }}/Tramo-Windows.zip
+          compression-level: 0
+          retention-days: 14
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: integration
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Tramo-Windows
+      - name: Publicar la versión verificada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh release create v1.0.0 Tramo-Windows.zip --repo "$REPO" --target "$SHA" --title "Tramo 1.0.0" --notes "Demo de entregas lista para abrir en Windows con Node.js 24. Descomprimí el archivo y abrí Iniciar-Tramo.cmd. Incluye el panel compilado, la API y PostgreSQL embebido."
