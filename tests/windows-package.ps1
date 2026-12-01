@@ -12,13 +12,15 @@ $programs = Join-Path $scratch 'Program Files'
 $nodeDir = New-Item -ItemType Directory -Path (Join-Path $programs 'nodejs') -Force
 Copy-Item -LiteralPath $nodeExe -Destination (Join-Path $nodeDir.FullName 'node.exe')
 
-$start = [Diagnostics.ProcessStartInfo]::new($env:ComSpec, '/d /c Iniciar-Tramo.cmd')
+# Windows repone ProgramFiles al crear cmd.exe. Se establece dentro del mismo
+# intérprete para que el lanzador encuentre exactamente la instalación simulada.
+$start = [Diagnostics.ProcessStartInfo]::new($env:ComSpec, '/d /c set "ProgramFiles=%TRAMO_TEST_PROGRAM_FILES%" && call Iniciar-Tramo.cmd')
 $start.WorkingDirectory = Join-Path $bundle 'Tramo'
 $start.UseShellExecute = $false
 $start.CreateNoWindow = $true
 $start.RedirectStandardInput = $true
 $start.Environment['Path'] = 'C:\ruta-de-prueba;' * 600
-$start.Environment['ProgramFiles'] = $programs
+$start.Environment['TRAMO_TEST_PROGRAM_FILES'] = $programs
 $start.Environment['PORT'] = '4320'
 $start.Environment['DATABASE_URL'] = ''
 $start.Environment['TRAMO_DATA_DIR'] = Join-Path $scratch 'datos'
