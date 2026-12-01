@@ -9,6 +9,7 @@ const host = '127.0.0.1';
 const port = Number(process.env.PORT || 4320);
 const url = 'http://' + host + ':' + port;
 function open() {
+  if (process.env.BROWSER === 'none') return;
   const app =
     process.platform === 'win32' ? 'explorer.exe' : process.platform === 'darwin' ? 'open' : 'xdg-open';
   const child = spawn(app, [url], { detached: true, stdio: 'ignore', windowsHide: true });

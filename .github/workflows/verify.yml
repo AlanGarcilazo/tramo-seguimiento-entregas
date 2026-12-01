@@ -45,13 +45,33 @@ jobs:
           path: ${{ runner.temp }}/Tramo-Windows.zip
           compression-level: 0
           retention-days: 14
+  windows:
+    needs: integration
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: Tramo-Windows
+          path: ${{ runner.temp }}
+      - name: Abrir el ZIP con el lanzador de Windows y recorrer el despacho
+        shell: pwsh
+        run: ./tests/windows-package.ps1 -Archive (Join-Path $env:RUNNER_TEMP 'Tramo-Windows.zip')
   publish:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: integration
+    needs: windows
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: Tramo-Windows
@@ -61,4 +81,5 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
-          gh release create v1.0.0 Tramo-Windows.zip --repo "$REPO" --target "$SHA" --title "Tramo 1.0.0" --notes "Demo de entregas lista para abrir en Windows con Node.js 24. Descomprimí el archivo y abrí Iniciar-Tramo.cmd. Incluye el panel compilado, la API y PostgreSQL embebido."
+          version=$(node -p "require('./package.json').version")
+          gh release create "v$version" Tramo-Windows.zip --repo "$REPO" --target "$SHA" --title "Tramo $version" --notes "Descargá y descomprimí Tramo-Windows.zip. Con Node.js 24 o superior instalado, abrí Iniciar-Tramo.cmd. Incluye el panel compilado, la API y PostgreSQL embebido. El paquete se verifica con Chromium en Windows."
