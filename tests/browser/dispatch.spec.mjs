@@ -8,7 +8,7 @@ test('Despacho, incidencia, reintento y seguimiento desde otro navegador', async
   await dialog.getByLabel('Referencia del pedido').fill('WEB-948');
   await dialog.getByLabel('Destinatario', { exact: true }).fill('Destinataria Ficticia');
   await dialog.getByLabel('Dirección de entrega').fill('Calle Ficticia 284');
-  await dialog.getByLabel('Barrio', { exact: true }).selectOption('palermo');
+  await dialog.getByRole('combobox', { name: 'Barrio' }).selectOption('palermo');
   await dialog.getByRole('button', { name: 'Crear envío' }).click();
   await expect(dialog.getByRole('heading', { name: 'TR-1050' })).toBeVisible();
   const url = await dialog.getByRole('link', { name: 'Ver seguimiento' }).getAttribute('href');
@@ -20,16 +20,16 @@ test('Despacho, incidencia, reintento y seguimiento desde otro navegador', async
       customer.getByRole('heading', { name: 'El comercio preparó tu pedido para el despacho.' }),
     ).toBeVisible();
     await expect(customer.getByText('Calle Ficticia 284')).toHaveCount(0);
-    await dialog.getByLabel('Repartidor', { exact: true }).selectOption({ index: 1 });
+    await dialog.getByRole('combobox', { name: 'Repartidor' }).selectOption({ index: 1 });
     await dialog.getByRole('button', { name: 'Asignar', exact: true }).click();
     await dialog.getByRole('button', { name: 'Iniciar reparto' }).click();
     await dialog.getByRole('button', { name: 'Registrar incidencia' }).click();
-    await dialog.getByLabel('Motivo').selectOption('Destinatario ausente');
+    await dialog.getByRole('combobox', { name: 'Motivo' }).selectOption('Destinatario ausente');
     await dialog.getByRole('button', { name: 'Guardar incidencia' }).click();
     await expect(dialog.getByText('Con incidencia', { exact: true })).toBeVisible();
     await customer.getByRole('button', { name: 'Actualizar' }).click();
     await expect(customer.getByText('Destinatario ausente')).toBeVisible();
-    await dialog.getByLabel('Repartidor', { exact: true }).selectOption({ index: 1 });
+    await dialog.getByRole('combobox', { name: 'Repartidor' }).selectOption({ index: 1 });
     await dialog.getByRole('button', { name: 'Asignar', exact: true }).click();
     await dialog.getByRole('button', { name: 'Iniciar reparto' }).click();
     await dialog.getByRole('button', { name: 'Confirmar entrega' }).click();
@@ -69,5 +69,5 @@ test('Celular, filtros del mapa y alta de un repartidor', async ({ page }) => {
   await member.getByRole('link', { name: 'Ver envíos' }).click();
   await expect(page.getByText('No hay envíos que coincidan')).toBeVisible();
   await page.goto('/seguimiento/?codigo=invalido');
-  await expect(page.getByRole('alert')).toContainText('inválido');
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('inválido');
 });
